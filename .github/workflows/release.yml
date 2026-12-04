@@ -112,14 +112,7 @@ jobs:
         run: |
           # Atomic tag creation refuses to overwrite a tag created during the build.
           gh api --method POST "repos/$GH_REPO/git/refs" -f "ref=refs/tags/$RELEASE_TAG" -f "sha=$RELEASE_SHA"
-          cat > notes.md <<'NOTES'
-          Choose **arm64** for Apple Silicon or **x86_64** for Intel. Requires macOS 14 or newer.
-
-          Unzip and move Cliprove.app to Applications. Return pastes the selected clip into the previous app; enable Cliprove in macOS Accessibility settings when prompted.
-
-          These builds are ad-hoc signed, not Developer ID signed or notarized. macOS Gatekeeper may block the first launch. SHA-256 checksum files are included for both downloads.
-          NOTES
           FLAGS=()
           if [[ "$PRERELEASE" == "true" ]]; then FLAGS+=(--prerelease); fi
-          gh release create "$RELEASE_TAG" assets/*.zip assets/*.sha256 --repo "$GH_REPO" --verify-tag --draft --title "Cliprove $RELEASE_TAG" --generate-notes --notes-file notes.md "${FLAGS[@]}"
+          gh release create "$RELEASE_TAG" assets/*.zip assets/*.sha256 --repo "$GH_REPO" --verify-tag --draft --title "Cliprove $RELEASE_TAG" --generate-notes "${FLAGS[@]}"
           gh release edit "$RELEASE_TAG" --repo "$GH_REPO" --draft=false
