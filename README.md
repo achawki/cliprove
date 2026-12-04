@@ -1,3 +1,5 @@
+<img src="Resources/AppIcon.png" alt="Cliprove logo" width="96" height="96">
+
 # Cliprove
 
 A native macOS menu bar app for searchable clipboard history. Requires macOS 14 or newer.
