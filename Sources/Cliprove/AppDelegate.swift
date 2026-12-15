@@ -27,7 +27,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             button.image?.isTemplate = true
             button.target = self
             button.action = #selector(toggleHistory)
-            button.toolTip = "Cliprove — Clipboard history"
+            // Avoid delayed tooltip windows lingering after menu bar/popover transitions.
+            button.toolTip = nil
+            button.setAccessibilityLabel("Cliprove clipboard history")
         }
         popover.behavior = .transient
         popover.delegate = self
